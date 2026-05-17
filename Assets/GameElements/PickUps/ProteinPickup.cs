@@ -10,15 +10,20 @@ public class ProteinPickup : MonoBehaviour
 
     public float destroyX = -15f;
 
+    private Transform cachedTransform;
+
+    void Start()
+    {
+        cachedTransform = transform;
+    }
+
     void Update()
     {
-        transform.Translate(Vector2.left * flowSpeed * Time.deltaTime, Space.World);
-        transform.Rotate(0f, 0f, rotationSpeed * Time.deltaTime);
+        cachedTransform.Translate(Vector2.left * (flowSpeed * Time.deltaTime), Space.World);
+        cachedTransform.Rotate(0f, 0f, rotationSpeed * Time.deltaTime);
 
-        if (transform.position.x < destroyX)
-        {
+        if (cachedTransform.position.x < destroyX)
             Destroy(gameObject);
-        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -28,14 +33,12 @@ public class ProteinPickup : MonoBehaviour
         PlayerStats stats = other.GetComponent<PlayerStats>();
         if (stats != null)
         {
-            float healAmount = stats.maxHealth * healPercent;
-            stats.currentHealth = Mathf.Min(stats.currentHealth + (int)healAmount, stats.maxHealth);
-
+            int healAmount = Mathf.RoundToInt(stats.maxHealth * healPercent);
+            // Use Heal() so the health bar slider is also updated correctly
+            stats.Heal(healAmount);
         }
 
+        CombatLog.Instance?.Log("Consumed Protein! Health +20%");
         Destroy(gameObject);
-        if (CombatLog.Instance)
-        CombatLog.Instance.Log("ConsumedProtein !. Health +20%");
-
     }
 }

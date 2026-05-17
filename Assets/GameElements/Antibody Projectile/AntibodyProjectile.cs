@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class AntibodyProjectile : MonoBehaviour
 {
-    public float speed = 15f;
-    public int damage = 10;
+    public float speed    = 15f;
+    public int   damage   = 10;
     public float lifetime = 3f;
 
     Rigidbody2D rb;
@@ -14,7 +14,6 @@ public class AntibodyProjectile : MonoBehaviour
         rb.gravityScale = 0f;
     }
 
-    // Called immediately after Instantiate
     public void Init(Vector2 direction)
     {
         rb.linearVelocity = direction.normalized * speed;
@@ -23,22 +22,25 @@ public class AntibodyProjectile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (!GameManager.Instance.IsPlaying())
-            return;
+        if (!GameManager.Instance.IsPlaying()) return;
 
+        // Standard enemy
         if (other.CompareTag("Enemy"))
         {
-            EnemyHealthAndXP enemy = other.GetComponent<EnemyHealthAndXP>();
-            if (enemy != null)
-                enemy.TakeDamage(damage);
+            other.GetComponent<EnemyHealthAndXP>()?.TakeDamage(damage);
+            Destroy(gameObject);
+            return;
+        }
 
+        // RBC mutation
+        if (other.CompareTag("RBC"))
+        {
+            other.GetComponent<RBCell>()?.OnHitByAntibody();
             Destroy(gameObject);
             return;
         }
 
         if (other.CompareTag("Wall"))
-        {
             Destroy(gameObject);
-        }
     }
 }

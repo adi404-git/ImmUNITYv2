@@ -171,3 +171,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DriftingObject
   flowSpeed: 5
   destroyXPosition: -12
+  destroyX2Position: 15
+  cancerChance: 0.3
+  cancerSprite: {fileID: -5700317395983488587, guid: a2ca3741c1d493e4f9a6106bde498a3a, type: 3}

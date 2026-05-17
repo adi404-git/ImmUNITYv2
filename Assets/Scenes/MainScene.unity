@@ -4433,7 +4433,9 @@ MonoBehaviour:
   xpDifficultyMultiplier: 2
   xpBar: {fileID: 1692406287}
   levelText: {fileID: 600505668}
-  upgradeManager: {fileID: 1827086766}
+  healthScalePerLevel: 1.08
+  moveSpeedScalePerLevel: 1.04
+  dashForceScalePerLevel: 1.05
 --- !u!1 &940898122
 GameObject:
   m_ObjectHideFlags: 0
@@ -7054,8 +7056,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53ce18c0ea9c73041b43d088c8a4eecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyProgressionManager
-  playerStats: {fileID: 794104785}
   virusSpawner: {fileID: 1663118135}
+  fungiSpawner: {fileID: 0}
+  plateletSpawner: {fileID: 0}
 --- !u!4 &1593348377 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8341352144992114727, guid: 1e4b662595bb4554a92efad2f2ea710c, type: 3}

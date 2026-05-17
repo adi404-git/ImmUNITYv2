@@ -11,15 +11,20 @@ public class GlucosePickup : MonoBehaviour
 
     public float destroyX = -15f;
 
+    private Transform cachedTransform;
+
+    void Start()
+    {
+        cachedTransform = transform;
+    }
+
     void Update()
     {
-        transform.Translate(Vector2.left * flowSpeed * Time.deltaTime, Space.World);
-        transform.Rotate(0f, 0f, rotationSpeed * Time.deltaTime);
+        cachedTransform.Translate(Vector2.left * (flowSpeed * Time.deltaTime), Space.World);
+        cachedTransform.Rotate(0f, 0f, rotationSpeed * Time.deltaTime);
 
-        if (transform.position.x < destroyX)
-        {
+        if (cachedTransform.position.x < destroyX)
             Destroy(gameObject);
-        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -28,32 +33,27 @@ public class GlucosePickup : MonoBehaviour
 
         PlayerCombat combat = other.GetComponent<PlayerCombat>();
         if (combat != null)
-        {
             StartCoroutine(ApplyDashBuff(combat));
-        }
 
+        CombatLog.Instance?.Log("Consumed Glucose. DashForce sharply increased.");
         Destroy(gameObject);
-        if (CombatLog.Instance)
-        CombatLog.Instance.Log("Consumed Glucose. DashForce sharply increased.");
-
     }
 
     IEnumerator ApplyDashBuff(PlayerCombat combat)
-{
-    if (combat.isDashBuffActive)
-        yield break;
+    {
+        if (combat.isDashBuffActive)
+            yield break;
 
-    combat.isDashBuffActive = true;
+        combat.isDashBuffActive = true;
 
-    float originalDashForce = combat.dashForce;
-    combat.dashForce *= dashMultiplier;
+        float originalDashForce = combat.dashForce;
+        combat.dashForce *= dashMultiplier;
 
-    yield return new WaitForSeconds(buffDuration);
+        yield return new WaitForSeconds(buffDuration);
 
-    if (combat != null)
-        combat.dashForce = originalDashForce;
+        if (combat != null)
+            combat.dashForce = originalDashForce;
 
-    combat.isDashBuffActive = false;
-}
-
+        combat.isDashBuffActive = false;
+    }
 }
